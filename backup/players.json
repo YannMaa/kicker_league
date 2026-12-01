@@ -71,25 +71,29 @@
     "id": "ba883124-464e-4026-aae2-6e95390c2602",
     "name": "Leonie",
     "lab_id": "2ed5cc60-eaa2-4e0c-bffb-b76b35f7ef26",
-    "avatar_style": "adventurer",
-    "avatar_seed": "52ly5ukl",
+    "avatar_style": "avataaars",
+    "avatar_seed": "yjx6wfwn",
     "created_at": "2026-11-19T11:45:36.692554+00:00",
     "archived_at": null,
     "avatar_options": {
-      "mood": "angry",
-      "hairColor": "4a312c",
-      "skinColor": "edb98a"
+      "mood": "funny",
+      "hairColor": "85c2c6",
+      "skinColor": "d08b5b"
     }
   },
   {
     "id": "94edd336-2233-4cbc-b45a-c66e94669366",
     "name": "yannicking",
     "lab_id": "b2bd1c35-aaf2-4973-8cf2-cef3d368603f",
-    "avatar_style": "avataaars",
-    "avatar_seed": "1hcdryyz",
+    "avatar_style": "adventurer",
+    "avatar_seed": "993nf4vj",
     "created_at": "2026-11-19T11:45:43.69433+00:00",
     "archived_at": null,
-    "avatar_options": null
+    "avatar_options": {
+      "mood": "cool",
+      "hairColor": "4a312c",
+      "skinColor": "edb98a"
+    }
   },
   {
     "id": "a87ab858-ecdd-453b-ab39-85a684938304",
@@ -301,6 +305,20 @@
       "mood": "happy",
       "hairColor": "4a312c",
       "skinColor": "edb98a"
+    }
+  },
+  {
+    "id": "aeae15e4-9e90-44cb-b2e7-19955d26dfb4",
+    "name": "Fabio",
+    "lab_id": "341b14d9-594a-4075-9e75-2cde2e857146",
+    "avatar_style": "adventurer",
+    "avatar_seed": "zl6k1t6f",
+    "created_at": "2026-12-01T14:50:29.928632+00:00",
+    "archived_at": null,
+    "avatar_options": {
+      "mood": "happy",
+      "hairColor": "85c2c6",
+      "skinColor": "ae5d29"
     }
   }
 ]
