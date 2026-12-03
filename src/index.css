@@ -87,3 +87,42 @@ body {
   body { background: white !important; color: black; }
   .no-print { display: none !important; }
 }
+
+/* ---------- Adventskalender-Karte ---------- */
+.advent {
+  background: linear-gradient(160deg, #991b1b, #7f1d1d 55%, #450a0a);
+  border: 3px solid #d4a017;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+}
+
+/* ---------- Weihnachtsdesign (Klasse .xmas, nur bis XMAS_THEME_LAST) ---------- */
+.xmas header.wood { border-bottom: 4px solid #d4a017; }
+.xmas nav.wood { border-top: 4px solid #d4a017; }
+/* Stangen als Zuckerstangen */
+.xmas .rod { background: repeating-linear-gradient(45deg, #dc2626 0 10px, #f8fafc 10px 20px); }
+.xmas .pitch-card { border-color: #fde68a; }
+
+.flake {
+  position: absolute;
+  top: -5vh;
+  color: #fff;
+  opacity: 0.55;
+  animation: snow linear infinite;
+}
+@keyframes snow {
+  to { transform: translate(24px, 110vh) rotate(360deg); }
+}
+.bulb {
+  width: 7px;
+  height: 11px;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  box-shadow: 0 0 8px 2px currentColor;
+  animation: twinkle 1.6s ease-in-out infinite alternate;
+}
+@keyframes twinkle {
+  to { opacity: 0.35; box-shadow: 0 0 2px 0 currentColor; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flake { display: none; }
+  .bulb { animation: none; }
+}

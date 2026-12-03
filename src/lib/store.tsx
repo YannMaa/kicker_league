@@ -16,7 +16,7 @@ interface Store extends LeagueData {
 const Ctx = createContext<Store | null>(null);
 
 export function LeagueProvider({ children }: { children: ReactNode }) {
-  const [data, setData] = useState<LeagueData>({ labs: [], players: [], games: [] });
+  const [data, setData] = useState<LeagueData>({ labs: [], players: [], games: [], spins: [], wheelReady: false });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -39,7 +39,7 @@ export function LeagueProvider({ children }: { children: ReactNode }) {
   const value = useMemo<Store>(() => {
     // Die LK wird über die komplette Historie berechnet (auch mit entfernten Spielern) …
     const games = data.games.filter((g) => !g.deleted_at); // gelöschte Spiele zählen nicht
-    const full = computeLeague(data.players, games);
+    const full = computeLeague(data.players, games, new Date(), data.spins);
     const activePlayers = data.players.filter((p) => !p.archived_at);
     const activeIds = new Set(activePlayers.map((p) => p.id));
     // … entfernte Spieler erscheinen aber nirgends in Tabelle, Auswahl oder Insights.

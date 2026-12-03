@@ -35,6 +35,14 @@ npm test         # Tests für LK/Tabelle/Insights
 ## Avatare
 Bei der Registrierung gibt es zwei Stile (Adventurer, Comic). Man wählt Hautfarbe, Haarfarbe und Stimmung (Happy, Funny, Relaxed, Cool, Angry, Surprised, Sad). Gespeichert wird nur die Auswahl (`players.avatar_options`), das Bild entsteht daraus im Browser. Ältere Spieler ohne Auswahl behalten ihren Avatar. Über den ✏️-Button im Profil lassen sich Name, Lab und Avatar später ändern (sonst nichts). Zuordnung Stimmung → Gesichtsteile: `src/lib/avatar.ts`.
 
+## Adventskalender (1.–24.12.2026)
+Glücksrad auf der Startseite: ein Dreh pro Spielerprofil und Tag, Gewinn 0 bis 1,0 LK (18/22/25/18/12/5 %).
+- Einmalig `supabase/advent.sql` im SQL Editor ausführen (legt nur die Tabelle `wheel_spins` und die Funktion `spin_wheel` an).
+- Datum, Zufall und „einmal pro Tag“ prüft die Datenbank. Ohne Login kann jede:r für jedes Profil drehen.
+- Die Gewinne bleiben dauerhaft in der LK. Chancen/Zeitraum stehen in `supabase/advent.sql` **und** `src/lib/advent.ts`.
+- Weihnachtsdesign bis 06.01.2027, danach automatisch aus.
+- Wiederherstellen: erst `schema.sql`, dann `advent.sql`, dann `npm run restore`.
+
 ## Wiederherstellen
 Alle Statistiken werden aus den Rohdaten (labs/players/games) berechnet, nur die sind im Backup.
 1. Neues Supabase-Projekt, `schema.sql` ausführen.

@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Game, Lab, Player } from './types';
+import { readFileSync } from 'node:fs';
+import { PRIZES, berlinDate, drawPrize, isAdventOpen, isXmasTheme, rotationFor, segments } from './advent';
 import { LK_START, bayesRate, computeLeague, formatLk, hurdleH, pointsP, sortRanking } from './rating';
 import {
   bestDuo,
@@ -199,5 +201,66 @@ describe('Insights', () => {
     const rel = playerRelations('c', games);
     expect(rel.nemesis?.playerId).toBe('b'); // c hat 4× gegen b verloren
     expect(rel.bestPartner?.playerId).toBe('d'); // einziger Partner mit ≥ 2 Spielen
+  });
+});
+
+describe('Adventskalender', () => {
+  const players = ['a', 'b'].map((x) => P(x));
+  const spin = (bonus: number, day: number, player = 'a') => ({
+    id: `s${day}${player}`,
+    player_id: player,
+    spin_date: `2026-01-0${day}`,
+    bonus,
+    created_at: `2026-01-0${day}T08:00:00Z`,
+  });
+
+  it('ohne Drehs ändert sich nichts', () => {
+    const games = [G(['a'], ['b'], 10, 3, 2)];
+    expect(computeLeague(players, games, SAME_WEEK, [])).toEqual(computeLeague(players, games, SAME_WEEK));
+  });
+  it('Gewinn verbessert die LK ab dem Zeitpunkt des Drehs, frühere Spiele bleiben gleich', () => {
+    const g1 = G(['a'], ['b'], 10, 3, 1);
+    const g2 = G(['a'], ['b'], 10, 3, 3);
+    const without = computeLeague(players, [g1, g2], SAME_WEEK);
+    const withSpin = computeLeague(players, [g1, g2], SAME_WEEK, [spin(1, 2)]);
+    expect(withSpin.gameRatings.get(g1.id)).toEqual(without.gameRatings.get(g1.id));
+    expect(withSpin.players.get('a')!.adventBonus).toBeCloseTo(1);
+    // vor dem zweiten Spiel steht a um den Gewinn besser da
+    expect(withSpin.gameRatings.get(g2.id)!.redLk).toBeLessThan(without.gameRatings.get(g2.id)!.redLk);
+    expect(withSpin.players.get('b')!.lk).toBe(without.players.get('b')!.lk);
+  });
+  it('auch ohne Spiele wird der Gewinn verrechnet', () => {
+    expect(computeLeague(players, [], SAME_WEEK, [spin(0.5, 2)]).players.get('a')!.lk).toBeCloseTo(23.5);
+  });
+  it('Chancen: Summe 100 %, identisch zur SQL-Funktion', () => {
+    expect(PRIZES.reduce((s, p) => s + p.chance, 0)).toBe(100);
+    const sql = readFileSync('supabase/advent.sql', 'utf8');
+    let acc = 0;
+    for (const p of PRIZES.slice(0, -1)) {
+      acc += p.chance;
+      expect(sql).toContain(`when r < ${(acc / 100).toFixed(2)} then ${p.bonus.toFixed(1)}`);
+    }
+    expect(sql).toContain(`else ${PRIZES.at(-1)!.bonus.toFixed(1)}`);
+    expect(drawPrize(0)).toBe(0);
+    expect(drawPrize(0.999)).toBe(1);
+  });
+  it('das Rad bleibt immer im gewonnenen Feld stehen', () => {
+    let rotation = 0;
+    for (let i = 0; i < 300; i++) {
+      const prize = PRIZES[i % PRIZES.length].bonus;
+      const next = rotationFor(prize, rotation, (i % 21) / 10 - 1);
+      expect(next).toBeGreaterThan(rotation + 4 * 360);
+      rotation = next;
+      const underPointer = ((-rotation % 360) + 360) % 360;
+      const hit = segments().find((s) => underPointer >= s.start && underPointer < s.end)!;
+      expect(hit.bonus).toBe(prize);
+    }
+  });
+  it('Zeitraum in deutscher Zeit', () => {
+    expect(berlinDate(new Date('2026-12-03T23:30:00Z'))).toBe('2026-12-04');
+    expect(isAdventOpen(new Date('2026-12-24T22:59:00Z'))).toBe(true);
+    expect(isAdventOpen(new Date('2026-12-24T23:01:00Z'))).toBe(false);
+    expect(isXmasTheme(new Date('2027-01-06T12:00:00Z'))).toBe(true);
+    expect(isXmasTheme(new Date('2027-01-07T12:00:00Z'))).toBe(false);
   });
 });

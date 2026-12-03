@@ -79,6 +79,11 @@ export function Profile() {
       <div className="mb-4 grid grid-cols-4 gap-2">
         {stat('LK', formatLk(s.lk))}{stat('Wins', s.wins)}{stat('Matches', s.games)}{stat('Goal diff', s.diff > 0 ? `+${s.diff}` : s.diff)}
       </div>
+      {s.adventBonus > 0 && (
+        <p className="advent mb-4 rounded-xl px-3 py-2 text-center text-sm font-bold">
+          🎁 Advent bonus: {s.adventBonus.toFixed(1)} LK won on the wheel
+        </p>
+      )}
       <Section title="LK history"><div className="pitch-card"><LkChart points={league.lkHistory.get(p.id) ?? []} /></div></Section>
       <Section title="Relationships">
         <div className="pitch-card space-y-2 text-sm">

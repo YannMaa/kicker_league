@@ -4,6 +4,7 @@ import { formatLk, sortRanking } from '../lib/rating';
 import { Avatar } from '../components/Avatar';
 import { GameRow } from '../components/GameRow';
 import { Section } from '../components/Section';
+import { AdventCard } from '../components/AdventCard';
 
 export function Home() {
   const { league, playersById, games, loading } = useLeague();
@@ -13,6 +14,8 @@ export function Home() {
   const medal = ['🥇', '🥈', '🥉'];
   return (
     <div>
+      <AdventCard />
+
       <Section title="Podium">
         {loading ? (
           <p>Loading…</p>

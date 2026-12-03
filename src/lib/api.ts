@@ -3,13 +3,17 @@
  * Ohne → Demo-Modus mit Beispieldaten im localStorage (zum Ausprobieren).
  */
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
-import type { Game, Lab, NewGame, Player } from './types';
+import type { Game, Lab, NewGame, Player, WheelSpin } from './types';
+import { berlinDate, drawPrize, isAdventOpen } from './advent';
 import { demoData } from './demo';
 
 export interface LeagueData {
   labs: Lab[];
   players: Player[];
   games: Game[];
+  spins: WheelSpin[];
+  /** false, solange supabase/advent.sql noch nicht ausgeführt wurde */
+  wheelReady: boolean;
 }
 
 export type PlayerPatch = Partial<Pick<Player, 'name' | 'lab_id' | 'avatar_style' | 'avatar_seed' | 'avatar_options'>>;
@@ -23,6 +27,7 @@ export interface Api {
   archivePlayer(id: string): Promise<void>;
   addGame(g: NewGame): Promise<Game>;
   deleteGame(id: string): Promise<void>;
+  spinWheel(playerId: string): Promise<WheelSpin>;
   subscribe(onChange: () => void): () => void;
 }
 
@@ -48,6 +53,21 @@ async function fetchAll<T>(sb: SupabaseClient, table: string): Promise<T[]> {
   }
 }
 
+function spinError(message: string): Error {
+  if (message.includes('ALREADY_SPUN')) return new Error('This player has already spun today. Come back tomorrow!');
+  if (message.includes('ADVENT_CLOSED')) return new Error('The advent calendar is closed.');
+  if (message.includes('PLAYER_NOT_FOUND')) return new Error('Player not found.');
+  return new Error(message);
+}
+
+/** null = Tabelle gibt es (noch) nicht. Andere Fehler werden weitergereicht, damit die LK nie still ohne Bonus rechnet. */
+async function loadSpins(sb: SupabaseClient): Promise<WheelSpin[] | null> {
+  const probe = await sb.from('wheel_spins').select('id').limit(1);
+  if (probe.error?.code === 'PGRST205' || probe.error?.code === '42P01') return null;
+  if (probe.error) throw friendlyError(probe.error);
+  return fetchAll<WheelSpin>(sb, 'wheel_spins');
+}
+
 function supabaseApi(sb: SupabaseClient): Api {
   return {
     demo: false,
@@ -57,7 +77,8 @@ function supabaseApi(sb: SupabaseClient): Api {
         fetchAll<Player>(sb, 'players'),
         fetchAll<Game>(sb, 'games'),
       ]);
-      return { labs, players, games };
+      const spins = await loadSpins(sb);
+      return { labs, players, games, spins: spins ?? [], wheelReady: spins !== null };
     },
     async addLab(name) {
       const { data, error } = await sb.from('labs').insert({ name: name.trim() }).select().single();
@@ -84,6 +105,12 @@ function supabaseApi(sb: SupabaseClient): Api {
         .select();
       if (error) throw friendlyError(error);
       if (!data?.length) throw new Error('Could not remove this player (already removed?).');
+    },
+    async spinWheel(playerId) {
+      const { data, error } = await sb.rpc('spin_wheel', { p_player: playerId });
+      if (error) throw spinError(error.message);
+      const spin = data as WheelSpin;
+      return { ...spin, bonus: Number(spin.bonus) };
     },
     async addGame(g) {
       const { data, error } = await sb.from('games').insert(g).select().single();
@@ -136,7 +163,7 @@ function demoApi(): Api {
   return {
     demo: true,
     async load() {
-      return structuredClone(state);
+      return { ...structuredClone(state), spins: structuredClone(state.spins ?? []), wheelReady: true };
     },
     async addLab(name) {
       if (state.labs.some((l) => l.name.toLowerCase() === name.trim().toLowerCase()))
@@ -169,6 +196,16 @@ function demoApi(): Api {
       if (!pl) throw new Error('Player not found.');
       pl.archived_at = now();
       save();
+    },
+    async spinWheel(playerId) {
+      if (!isAdventOpen()) throw spinError('ADVENT_CLOSED');
+      const today = berlinDate();
+      state.spins ??= [];
+      if (state.spins.some((s) => s.player_id === playerId && s.spin_date === today)) throw spinError('ALREADY_SPUN');
+      const spin = { id: id(), player_id: playerId, spin_date: today, bonus: drawPrize(), created_at: now() };
+      state.spins.push(spin);
+      save();
+      return spin;
     },
     async addGame(g) {
       const game = { ...g, id: id(), created_at: now(), deleted_at: null };

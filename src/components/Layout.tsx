@@ -1,6 +1,8 @@
 import { NavLink, Outlet, Link } from 'react-router-dom';
 import { useLeague } from '../lib/store';
 import { resetDemo } from '../lib/api';
+import { isXmasTheme } from '../lib/advent';
+import { Lights, SantaHat, Snow } from './XmasDecor';
 
 const nav = [
   { to: '/', label: 'Home', icon: '🏟️' },
@@ -12,13 +14,18 @@ const nav = [
 
 export function Layout() {
   const { demo, error } = useLeague();
+  const xmas = isXmasTheme();
   return (
-    <div className="mx-auto flex min-h-dvh max-w-3xl flex-col">
+    <div className={`mx-auto flex min-h-dvh max-w-3xl flex-col ${xmas ? 'xmas' : ''}`}>
+      {xmas && <Snow />}
       <header className="wood no-print sticky top-0 z-20 flex items-center justify-between rounded-b-2xl px-4 py-3">
         <Link to="/" className="flex items-center gap-2">
-          <span className="text-2xl">⚽</span>
+          <span className="relative text-2xl">
+            ⚽{xmas && <SantaHat />}
+          </span>
           <span className="font-score text-3xl leading-none tracking-wider drop-shadow">AIBE FOOSBALL LEAGUE</span>
         </Link>
+        {xmas && <Lights />}
       </header>
       {demo && (
         <div className="no-print mx-4 mt-3 rounded-xl bg-yellow-300 px-3 py-2 text-sm font-semibold text-black">

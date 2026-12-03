@@ -15,13 +15,18 @@ if (!rawUrl || !key) throw new Error('SUPABASE_URL und SUPABASE_SERVICE_ROLE_KEY
 // Nur die Basisadresse verwenden (falls versehentlich /rest/v1/ o.ä. mitkopiert wurde)
 const url = new URL(rawUrl.trim()).origin;
 const sb = createClient(url, key.trim(), { auth: { persistSession: false } });
-const tables = ['labs', 'players', 'games'] as const;
+const tables = ['labs', 'players', 'games', 'wheel_spins'] as const;
 
 mkdirSync('backup', { recursive: true });
-for (const t of tables) {
+tableLoop: for (const t of tables) {
   const rows: unknown[] = [];
   for (let from = 0; ; from += 1000) {
     const { data, error } = await sb.from(t).select('*').order('created_at').order('id').range(from, from + 999);
+    // Die Adventstabelle ist optional (erst nach supabase/advent.sql vorhanden)
+    if (error && t === 'wheel_spins' && (error.code === 'PGRST205' || error.code === '42P01')) {
+      console.warn('wheel_spins: Tabelle noch nicht angelegt, übersprungen');
+      continue tableLoop;
+    }
     if (error) throw error;
     rows.push(...data);
     if (data.length < 1000) break;

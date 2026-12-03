@@ -62,5 +62,5 @@ export function demoData(): LeagueData {
       deleted_at: null,
     });
   }
-  return { labs, players, games };
+  return { labs, players, games, spins: [], wheelReady: true };
 }

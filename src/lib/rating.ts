@@ -10,7 +10,7 @@
  * Bonus für Mannschaftsspiele/Meisterschaften, Nichtantreten, Ranglisten-Einstufung, 50-%-Erlass des
  * Motivationsaufschlags nach 12 Monaten Pause (§ 10.6).
  */
-import type { Game, Player, Side } from './types';
+import type { Game, Player, Side, WheelSpin } from './types';
 
 /** § 10.1: Ersteinstufung normalerweise LK 24,0 */
 export const LK_START = 24;
@@ -50,6 +50,8 @@ export interface PlayerStats {
   currentStreak: { type: Result | null; length: number };
   longestWinStreak: number;
   lastPlayed: string | null;
+  /** durch das Advents-Glücksrad gewonnene LK (Summe) */
+  adventBonus: number;
 }
 
 export interface GameRating {
@@ -151,6 +153,7 @@ function emptyStats(playerId: string): PlayerStats {
     currentStreak: { type: null, length: 0 },
     longestWinStreak: 0,
     lastPlayed: null,
+    adventBonus: 0,
   };
 }
 
@@ -166,7 +169,12 @@ interface Meta {
  * Abweichung vom Tennis (§ 6.1): Dort werden alle Ergebnisse einer Woche gegen die LK vom Wochenanfang gerechnet
  * und erst mittwochs ausgewiesen. Hier zählt der aktuelle Stand pro Spiel, die Anzeige ist sofort aktuell.
  */
-export function computeLeague(players: Player[], games: Game[], now: Date = new Date()): LeagueStats {
+export function computeLeague(
+  players: Player[],
+  games: Game[],
+  now: Date = new Date(),
+  spins: WheelSpin[] = [],
+): LeagueStats {
   const stats = new Map<string, PlayerStats>();
   const meta = new Map<string, Meta>();
   const lkHistory = new Map<string, LkPoint[]>();
@@ -204,7 +212,24 @@ export function computeLeague(players: Player[], games: Game[], now: Date = new 
     cur = to;
   };
 
+  // Advents-Glücksrad: Gewinne werden in zeitlicher Reihenfolge zwischen den Spielen verrechnet.
+  const pending = [...spins].sort((a, b) => Date.parse(a.created_at) - Date.parse(b.created_at));
+  let nextSpin = 0;
+  const applySpinsUntil = (time: number) => {
+    while (nextSpin < pending.length && Date.parse(pending[nextSpin].created_at) <= time) {
+      const spin = pending[nextSpin++];
+      const week = weekOf(spin.created_at);
+      rollover(week);
+      const s = ensure(spin.player_id, week);
+      const before = s.lk;
+      s.lk = Math.max(LK_BEST, s.lk - Number(spin.bonus));
+      s.adventBonus += before - s.lk;
+      if (before !== s.lk) lkHistory.get(s.playerId)!.push({ t: spin.created_at, lk: s.lk });
+    }
+  };
+
   for (const g of sorted) {
+    applySpinsUntil(Date.parse(g.created_at));
     const w = weekOf(g.created_at);
     rollover(w);
     const joinWeek = w;
@@ -262,6 +287,7 @@ export function computeLeague(players: Player[], games: Game[], now: Date = new 
     });
   }
 
+  applySpinsUntil(Infinity);
   rollover(weekOf(now.getTime()));
 
   for (const s of stats.values()) {

@@ -44,3 +44,14 @@ export interface Game {
 }
 
 export type NewGame = Omit<Game, 'id' | 'created_at' | 'deleted_at'>;
+
+/** Ein Dreh am Adventskalender-Glücksrad (höchstens einer pro Spieler und Tag). */
+export interface WheelSpin {
+  id: string;
+  player_id: string;
+  /** YYYY-MM-DD in deutscher Zeit */
+  spin_date: string;
+  /** gewonnene LK (0 bis 1) */
+  bonus: number;
+  created_at: string;
+}
