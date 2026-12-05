@@ -320,5 +320,19 @@
       "hairColor": "85c2c6",
       "skinColor": "ae5d29"
     }
+  },
+  {
+    "id": "372793d8-db4c-4c6b-acfc-96b0d9b6f5c4",
+    "name": "Rene",
+    "lab_id": "cde0a800-021a-4215-9068-707aa8f3e191",
+    "avatar_style": "adventurer",
+    "avatar_seed": "rwpp9oiv",
+    "created_at": "2026-12-04T15:12:47.508995+00:00",
+    "archived_at": null,
+    "avatar_options": {
+      "mood": "happy",
+      "hairColor": "4a312c",
+      "skinColor": "edb98a"
+    }
   }
 ]
