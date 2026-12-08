@@ -208,5 +208,54 @@
     "spin_date": "2026-12-07",
     "bonus": 0.1,
     "created_at": "2026-12-07T13:18:25.989377+00:00"
+  },
+  {
+    "id": "cc8bd6b0-e751-4ac9-9f73-a4fec93f924d",
+    "player_id": "94edd336-2233-4cbc-b45a-c66e94669366",
+    "spin_date": "2026-12-08",
+    "bonus": 0.2,
+    "created_at": "2026-12-08T08:02:45.649747+00:00"
+  },
+  {
+    "id": "da296f5b-8147-425e-acbf-d7496c5ae385",
+    "player_id": "dcd43442-ff6b-4ac0-b3f3-dd0003cf9909",
+    "spin_date": "2026-12-08",
+    "bonus": 0.3,
+    "created_at": "2026-12-08T09:52:51.148971+00:00"
+  },
+  {
+    "id": "e2dbe5a9-467f-4a66-a49f-54ba1a19308d",
+    "player_id": "a87ab858-ecdd-453b-ab39-85a684938304",
+    "spin_date": "2026-12-08",
+    "bonus": 0,
+    "created_at": "2026-12-08T09:53:08.575348+00:00"
+  },
+  {
+    "id": "ea175cdd-1ffc-4250-9d37-ead2e0fd42e2",
+    "player_id": "ba883124-464e-4026-aae2-6e95390c2602",
+    "spin_date": "2026-12-08",
+    "bonus": 0.1,
+    "created_at": "2026-12-08T09:54:48.613351+00:00"
+  },
+  {
+    "id": "5643b8b8-a221-477d-b84e-58f69ea25184",
+    "player_id": "3e8430e2-71be-4454-b1fc-a39002d7b0ff",
+    "spin_date": "2026-12-08",
+    "bonus": 0.2,
+    "created_at": "2026-12-08T09:55:58.160421+00:00"
+  },
+  {
+    "id": "fc9a4dc6-b772-4951-914e-e1e6d3b8dbe5",
+    "player_id": "e058e664-c2b4-4c22-9d9a-94c98acbe9ad",
+    "spin_date": "2026-12-08",
+    "bonus": 0.3,
+    "created_at": "2026-12-08T11:25:20.951649+00:00"
+  },
+  {
+    "id": "b4cd063a-f232-4980-bf10-ea93d8ecbc17",
+    "player_id": "0f7eff55-878e-4d8c-a532-77f4e84fc0c8",
+    "spin_date": "2026-12-08",
+    "bonus": 0.2,
+    "created_at": "2026-12-08T11:54:43.078701+00:00"
   }
 ]
