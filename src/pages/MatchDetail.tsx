@@ -4,6 +4,7 @@ import { api } from '../lib/api';
 import { useLeague } from '../lib/store';
 import { teamOf, winnerOf } from '../lib/rating';
 import { LkGainRow } from '../components/LkGainRow';
+import { modeLabel } from '../components/GameRow';
 import { Section } from '../components/Section';
 
 export function MatchDetail() {
@@ -44,7 +45,7 @@ export function MatchDetail() {
 
   return (
     <div className="text-center">
-      <div className="text-sm text-white/70">{game.mode === '2v2' ? '2 vs 2' : '1 vs 1'} · {when}</div>
+      <div className="text-sm text-white/70">{modeLabel(game.mode)}{game.fun ? ' · 🎉 fun match' : ''} · {when}</div>
       <h1 className="mt-1 font-score text-5xl tracking-wider drop-shadow">Team {w === 'red' ? 'Black' : 'White'} wins!</h1>
       <div className="scoreboard mx-auto my-3 inline-block rounded-xl px-6 text-6xl">
         {game.score_red} : {game.score_blue}
@@ -58,7 +59,9 @@ export function MatchDetail() {
             <div className="rod my-2" />
             {losers.map((pid) => <LkGainRow key={pid} game={game} id={pid} />)}
           </div>
-          <p className="mt-2 text-xs text-white/60">Only winners gain LK points, as in tennis.</p>
+          <p className="mt-2 text-xs text-white/60">
+            {game.fun ? 'Fun match: counts for wins and goals, but nobody’s LK changes.' : 'Only winners gain LK points, as in tennis.'}
+          </p>
         </Section>
       </div>
 

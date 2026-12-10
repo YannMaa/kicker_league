@@ -33,7 +33,7 @@ create unique index if not exists players_name_active_unique on public.players (
 create table if not exists public.games (
   id          uuid primary key default gen_random_uuid(),
   created_at  timestamptz not null default now(),
-  mode        text not null check (mode in ('1v1', '2v2')),
+  mode        text not null check (mode in ('1v1', '2v2', '2v1')),
   red_1       uuid not null references public.players(id) on delete restrict,
   red_2       uuid          references public.players(id) on delete restrict,
   blue_1      uuid not null references public.players(id) on delete restrict,
@@ -43,7 +43,8 @@ create table if not exists public.games (
   constraint no_draw check (score_red <> score_blue),
   constraint mode_matches_players check (
     (mode = '1v1' and red_2 is null and blue_2 is null) or
-    (mode = '2v2' and red_2 is not null and blue_2 is not null)
+    (mode = '2v2' and red_2 is not null and blue_2 is not null) or
+    (mode = '2v1' and ((red_2 is null) <> (blue_2 is null)))
   ),
   constraint distinct_players check (
     red_1 <> blue_1
@@ -54,6 +55,8 @@ create table if not exists public.games (
 );
 -- Soft-Delete: gelöschte Spiele bleiben in der DB/Backup, zählen aber nicht mehr (Wiederherstellen: deleted_at auf NULL setzen)
 alter table public.games add column if not exists deleted_at timestamptz;
+-- 2 vs 1 und Spaß-Modus (für bestehende Datenbanken: siehe supabase/2v1.sql)
+alter table public.games add column if not exists fun boolean not null default false;
 create index if not exists games_created_at_idx on public.games (created_at);
 
 -- ---------- Row Level Security ----------
@@ -102,7 +105,7 @@ revoke insert, update, delete on public.labs, public.players, public.games from 
 grant select on public.labs, public.players, public.games to anon, authenticated;
 grant insert (name)                                   on public.labs    to anon, authenticated;
 grant insert (name, lab_id, avatar_style, avatar_seed, avatar_options) on public.players to anon, authenticated;
-grant insert (mode, red_1, red_2, blue_1, blue_2, score_red, score_blue) on public.games to anon, authenticated;
+grant insert (mode, red_1, red_2, blue_1, blue_2, score_red, score_blue, fun) on public.games to anon, authenticated;
 grant update (archived_at) on public.players to anon, authenticated;
 grant update (name, lab_id, avatar_style, avatar_seed, avatar_options) on public.players to anon, authenticated;
 grant update (deleted_at)  on public.games   to anon, authenticated;

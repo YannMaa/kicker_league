@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom';
 import { useLeague } from '../lib/store';
 import { teamOf, winnerOf } from '../lib/rating';
-import type { Game } from '../lib/types';
+import type { Game, Mode } from '../lib/types';
 import { Avatar } from './Avatar';
+
+export const modeLabel = (m: Mode) => (m === '2v2' ? '2 vs 2' : m === '2v1' ? '2 vs 1' : '1 vs 1');
 
 export function formatDate(iso: string) {
   const d = new Date(iso);
@@ -48,6 +50,13 @@ export function GameRow({ game, highlight, to }: { game: Game; highlight?: strin
           <span className={w === 'blue' ? '' : 'opacity-60'}>{game.score_blue}</span>
         </div>
         <span className="text-[10px] text-white/60">{formatDate(game.created_at)}</span>
+        {(game.mode === '2v1' || game.fun) && (
+          <span className="text-[10px] font-bold text-yellow-200">
+            {game.mode === '2v1' ? '2 vs 1' : ''}
+            {game.mode === '2v1' && game.fun ? ' · ' : ''}
+            {game.fun ? '🎉 fun' : ''}
+          </span>
+        )}
         {gain !== undefined && (
           <span className={`text-[10px] font-bold ${gain > 0 ? 'text-lime-300' : 'text-white/50'}`}>
             +{gain.toFixed(2)} LK

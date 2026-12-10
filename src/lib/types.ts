@@ -25,7 +25,8 @@ export interface Player {
   archived_at: string | null;
 }
 
-export type Mode = '1v1' | '2v2';
+/** 2v1: genau ein Team ist zu zweit (welches, ergibt sich aus red_2/blue_2). */
+export type Mode = '1v1' | '2v2' | '2v1';
 /** Intern/DB-Namen bleiben aus Kompatibilität: 'red' = Team Black, 'blue' = Team White. */
 export type Side = 'red' | 'blue';
 
@@ -41,6 +42,8 @@ export interface Game {
   score_blue: number;
   /** gesetzt = Spiel wurde gelöscht (bleibt im Backup, zählt nicht mehr) */
   deleted_at: string | null;
+  /** Spaß-Spiel: zählt für Siege/Tore, aber nicht für die LK. Fehlt bei Spielen vor supabase/2v1.sql. */
+  fun?: boolean;
 }
 
 export type NewGame = Omit<Game, 'id' | 'created_at' | 'deleted_at'>;

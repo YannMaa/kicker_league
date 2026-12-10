@@ -62,5 +62,8 @@ export function demoData(): LeagueData {
       deleted_at: null,
     });
   }
+  games.forEach((g, i) => {
+    if (g.mode === '2v2' && i % 9 === 4) Object.assign(g, { mode: '2v1', blue_2: null, fun: i % 18 === 13 });
+  });
   return { labs, players, games, spins: [], wheelReady: true };
 }

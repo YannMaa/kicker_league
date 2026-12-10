@@ -248,7 +248,8 @@ export function computeLeague(
     const points = pointsP(lkDiff);
     const hurdle = hurdleH(winLk);
     const share = win.length === 2 ? DOUBLES_SHARE : 1;
-    const improvement = (points / hurdle) * share; // A = 1, Z = 1
+    // A = 1, Z = 1. Spaß-Spiele (fun) zählen für Siege/Tore, ändern aber keine LK.
+    const improvement = g.fun ? 0 : (points / hurdle) * share;
     const gains: Record<string, number> = {};
 
     for (const [team, won] of [

@@ -314,3 +314,42 @@ describe('Statistik-Erweiterungen', () => {
     expect(filterByLab(ranked, byId, '')).toHaveLength(4);
   });
 });
+
+describe('2 vs 1', () => {
+  const players = ['a', 'b', 'c'].map((x) => P(x));
+  const g21 = (red: string[], blue: string[], sr: number, sb: number, fun = false): Game => ({
+    ...G(red, blue, sr, sb),
+    mode: '2v1',
+    fun,
+  });
+
+  it('Duo gewinnt: jeder bekommt die Hälfte, Team-LK = Durchschnitt', () => {
+    const g = g21(['a', 'b'], ['c'], 10, 4);
+    const r = computeLeague(players, [g], SAME_WEEK).gameRatings.get(g.id)!;
+    expect(r.gains['a']).toBeCloseTo(25 / 60);
+    expect(r.gains['b']).toBeCloseTo(25 / 60);
+    expect(r.gains['c']).toBeUndefined();
+  });
+  it('Einzelspieler gewinnt: voller Gewinn', () => {
+    const g = g21(['a', 'b'], ['c'], 7, 10);
+    const r = computeLeague(players, [g], SAME_WEEK).gameRatings.get(g.id)!;
+    expect(r.gains['c']).toBeCloseTo(50 / 60);
+  });
+  it('White kann zu zweit sein', () => {
+    const g = g21(['c'], ['a', 'b'], 3, 10);
+    const r = computeLeague(players, [g], SAME_WEEK).gameRatings.get(g.id)!;
+    expect(r.gains['a']).toBeCloseTo(25 / 60);
+    expect(r.blueLk).toBeCloseTo(24);
+  });
+  it('Spaß-Spiel: Siege und Tore zählen, LK bleibt', () => {
+    const g = g21(['a', 'b'], ['c'], 10, 4, true);
+    const l = computeLeague(players, [g], SAME_WEEK);
+    expect(l.players.get('a')!.lk).toBe(LK_START);
+    expect(l.players.get('a')!.wins).toBe(1);
+    expect(l.players.get('c')!.goalsAgainst).toBe(10);
+    expect(l.gameRatings.get(g.id)!.gains['a']).toBe(0);
+  });
+  it('beste Paarung zählt weiterhin nur 2 vs 2', () => {
+    expect(duoStats([g21(['a', 'b'], ['c'], 10, 4)])).toHaveLength(0);
+  });
+});

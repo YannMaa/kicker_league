@@ -113,7 +113,9 @@ function supabaseApi(sb: SupabaseClient): Api {
       return { ...spin, bonus: Number(spin.bonus) };
     },
     async addGame(g) {
-      const { data, error } = await sb.from('games').insert(g).select().single();
+      // `fun` nur mitschicken, wenn gesetzt: normale Spiele bleiben exakt wie bisher
+      const { fun, ...rest } = g;
+      const { data, error } = await sb.from('games').insert(fun ? g : rest).select().single();
       if (error) throw friendlyError(error);
       return data as Game;
     },
