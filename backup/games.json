@@ -9,7 +9,8 @@
     "blue_2": "48f841fa-d085-4ea1-8737-309ff4ec73c4",
     "score_red": 10,
     "score_blue": 9,
-    "deleted_at": "2026-11-18T16:45:10.097+00:00"
+    "deleted_at": "2026-11-18T16:45:10.097+00:00",
+    "fun": false
   },
   {
     "id": "5a537411-d213-427c-af3e-42476466812b",
@@ -21,7 +22,8 @@
     "blue_2": null,
     "score_red": 5,
     "score_blue": 0,
-    "deleted_at": "2026-11-18T16:53:20.708+00:00"
+    "deleted_at": "2026-11-18T16:53:20.708+00:00",
+    "fun": false
   },
   {
     "id": "fbfd1409-a20d-443b-bd18-db71dd126fdd",
@@ -33,7 +35,8 @@
     "blue_2": null,
     "score_red": 10,
     "score_blue": 9,
-    "deleted_at": "2026-11-18T17:11:54.949+00:00"
+    "deleted_at": "2026-11-18T17:11:54.949+00:00",
+    "fun": false
   },
   {
     "id": "bb5f2c98-7c82-4e9f-ae10-6426c38014f1",
@@ -45,7 +48,8 @@
     "blue_2": null,
     "score_red": 10,
     "score_blue": 2,
-    "deleted_at": "2026-11-18T17:11:53.599+00:00"
+    "deleted_at": "2026-11-18T17:11:53.599+00:00",
+    "fun": false
   },
   {
     "id": "3c205efc-c9f3-4df6-8256-cbade861d61c",
@@ -57,7 +61,8 @@
     "blue_2": null,
     "score_red": 8,
     "score_blue": 10,
-    "deleted_at": "2026-11-18T17:11:52.325+00:00"
+    "deleted_at": "2026-11-18T17:11:52.325+00:00",
+    "fun": false
   },
   {
     "id": "3ed36c8b-65d9-4cd1-a93f-7f749cf48898",
@@ -69,7 +74,8 @@
     "blue_2": null,
     "score_red": 8,
     "score_blue": 10,
-    "deleted_at": "2026-11-18T17:11:50.816+00:00"
+    "deleted_at": "2026-11-18T17:11:50.816+00:00",
+    "fun": false
   },
   {
     "id": "413fa6d7-a91c-47d6-870a-4eb326887b39",
@@ -81,7 +87,8 @@
     "blue_2": null,
     "score_red": 10,
     "score_blue": 9,
-    "deleted_at": "2026-11-18T17:11:29.671+00:00"
+    "deleted_at": "2026-11-18T17:11:29.671+00:00",
+    "fun": false
   },
   {
     "id": "97caa277-d050-440f-a3fe-ad142a89f31d",
@@ -93,7 +100,8 @@
     "blue_2": null,
     "score_red": 1,
     "score_blue": 10,
-    "deleted_at": "2026-11-18T17:11:27.455+00:00"
+    "deleted_at": "2026-11-18T17:11:27.455+00:00",
+    "fun": false
   },
   {
     "id": "f3b50a6d-f97c-47b3-bb08-ba306e4fdeac",
@@ -105,7 +113,8 @@
     "blue_2": null,
     "score_red": 1,
     "score_blue": 10,
-    "deleted_at": "2026-11-18T17:11:25.566+00:00"
+    "deleted_at": "2026-11-18T17:11:25.566+00:00",
+    "fun": false
   },
   {
     "id": "0673df37-1e2c-4d66-8674-78acd0c2aba9",
@@ -117,7 +126,8 @@
     "blue_2": "94edd336-2233-4cbc-b45a-c66e94669366",
     "score_red": 10,
     "score_blue": 6,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "7378ab04-6916-43f5-84fa-bb3daf39245d",
@@ -129,7 +139,8 @@
     "blue_2": "dcd43442-ff6b-4ac0-b3f3-dd0003cf9909",
     "score_red": 4,
     "score_blue": 10,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "d51a12fc-e622-445b-bea1-a90c476d9575",
@@ -141,7 +152,8 @@
     "blue_2": "dcd43442-ff6b-4ac0-b3f3-dd0003cf9909",
     "score_red": 9,
     "score_blue": 10,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "7b33d6d0-205e-44da-aba2-b6b1f571796d",
@@ -153,7 +165,8 @@
     "blue_2": "bfd81184-b220-41b9-9a31-ab9883cb5cdf",
     "score_red": 10,
     "score_blue": 4,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "a5008f7a-54cd-440c-a720-308a74debb55",
@@ -165,7 +178,8 @@
     "blue_2": "ba883124-464e-4026-aae2-6e95390c2602",
     "score_red": 10,
     "score_blue": 7,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "ede90394-4536-4710-9aaf-dfce8abf7614",
@@ -177,7 +191,8 @@
     "blue_2": "43621653-e8f2-4222-a4c5-7d63d52497f0",
     "score_red": 8,
     "score_blue": 10,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "78e6107c-4034-4ba4-8be7-b9bf5cb37b69",
@@ -189,7 +204,8 @@
     "blue_2": "43621653-e8f2-4222-a4c5-7d63d52497f0",
     "score_red": 10,
     "score_blue": 4,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "faf449e7-fd39-47e0-87e2-5c3cb9b5cf1b",
@@ -201,7 +217,8 @@
     "blue_2": "43621653-e8f2-4222-a4c5-7d63d52497f0",
     "score_red": 10,
     "score_blue": 8,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "0d66de91-9ece-4af7-8d23-59c3c4a876cf",
@@ -213,7 +230,8 @@
     "blue_2": "ba883124-464e-4026-aae2-6e95390c2602",
     "score_red": 10,
     "score_blue": 2,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "c65f7bb4-4db8-4e46-b4c5-5e1b6b2a87ea",
@@ -225,7 +243,8 @@
     "blue_2": "0f7eff55-878e-4d8c-a532-77f4e84fc0c8",
     "score_red": 10,
     "score_blue": 6,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "66de0d23-4f1e-4c2e-9f03-723438690fad",
@@ -237,7 +256,8 @@
     "blue_2": "0f7eff55-878e-4d8c-a532-77f4e84fc0c8",
     "score_red": 8,
     "score_blue": 10,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "4782838b-be19-40f1-a0d7-64c233bdc1e3",
@@ -249,7 +269,8 @@
     "blue_2": "0c6cd60f-0d17-4a01-812b-6d7d20e4b65f",
     "score_red": 10,
     "score_blue": 3,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "412885ca-6431-471e-a04f-cd3ca3b91874",
@@ -261,7 +282,8 @@
     "blue_2": "0f7eff55-878e-4d8c-a532-77f4e84fc0c8",
     "score_red": 10,
     "score_blue": 8,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "7810338f-c5b2-41be-a194-2e04e9bff2c7",
@@ -273,7 +295,8 @@
     "blue_2": "e058e664-c2b4-4c22-9d9a-94c98acbe9ad",
     "score_red": 5,
     "score_blue": 10,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "00e24401-7302-4acc-bbbf-1082f960e77e",
@@ -285,7 +308,8 @@
     "blue_2": "7905c202-9409-497d-95fb-6080f3745fe2",
     "score_red": 10,
     "score_blue": 4,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "f25fb55e-713a-4096-9b94-3a63ed91e3bd",
@@ -297,7 +321,8 @@
     "blue_2": "0f7eff55-878e-4d8c-a532-77f4e84fc0c8",
     "score_red": 6,
     "score_blue": 10,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "65876d76-0e00-43b9-8f5b-827e953000b0",
@@ -309,7 +334,8 @@
     "blue_2": "dcd43442-ff6b-4ac0-b3f3-dd0003cf9909",
     "score_red": 8,
     "score_blue": 10,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "a06da1b1-6e95-4efd-89a5-c2b55d640c79",
@@ -321,7 +347,8 @@
     "blue_2": "3e8430e2-71be-4454-b1fc-a39002d7b0ff",
     "score_red": 10,
     "score_blue": 4,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "ed7c4fe3-cb3a-4767-92a6-df126fc7287b",
@@ -333,7 +360,8 @@
     "blue_2": "a87ab858-ecdd-453b-ab39-85a684938304",
     "score_red": 4,
     "score_blue": 10,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "94c9ac97-f12b-4f5f-956c-796764aef4db",
@@ -345,7 +373,8 @@
     "blue_2": "43621653-e8f2-4222-a4c5-7d63d52497f0",
     "score_red": 10,
     "score_blue": 2,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "6e3bc2c3-da26-40e2-a6f2-9fc4e37339f5",
@@ -357,7 +386,8 @@
     "blue_2": "ba883124-464e-4026-aae2-6e95390c2602",
     "score_red": 10,
     "score_blue": 2,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "764e8ed4-5ab3-4ae6-9ad6-9c92c12851f6",
@@ -369,7 +399,8 @@
     "blue_2": "ba883124-464e-4026-aae2-6e95390c2602",
     "score_red": 10,
     "score_blue": 7,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "3b847330-f905-4544-ae72-57296f1e60bf",
@@ -381,7 +412,8 @@
     "blue_2": "ba883124-464e-4026-aae2-6e95390c2602",
     "score_red": 4,
     "score_blue": 10,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "5997eeec-4cef-4987-90d2-03d332fa0663",
@@ -393,7 +425,8 @@
     "blue_2": "b4339b3f-0667-43cd-a28b-aa3b0e834c78",
     "score_red": 3,
     "score_blue": 10,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "250fa706-3c06-4fff-953c-50e392753adf",
@@ -405,7 +438,8 @@
     "blue_2": "ba883124-464e-4026-aae2-6e95390c2602",
     "score_red": 0,
     "score_blue": 10,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "6faf2c04-0e2b-48b7-81c7-d59cf330a7bc",
@@ -417,7 +451,8 @@
     "blue_2": "dcd43442-ff6b-4ac0-b3f3-dd0003cf9909",
     "score_red": 10,
     "score_blue": 9,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "79bff961-b112-4d57-bd88-f84d07745590",
@@ -429,7 +464,8 @@
     "blue_2": "e058e664-c2b4-4c22-9d9a-94c98acbe9ad",
     "score_red": 10,
     "score_blue": 4,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "1bdd2182-0ee4-4b8c-b176-fd2947121c53",
@@ -441,7 +477,8 @@
     "blue_2": "b4339b3f-0667-43cd-a28b-aa3b0e834c78",
     "score_red": 7,
     "score_blue": 10,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "4e9691c9-f912-4597-9531-57fed9ea8577",
@@ -453,7 +490,8 @@
     "blue_2": "e058e664-c2b4-4c22-9d9a-94c98acbe9ad",
     "score_red": 10,
     "score_blue": 6,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "eaeb1431-972e-457a-95bb-1338cdafd822",
@@ -465,7 +503,8 @@
     "blue_2": "3e8430e2-71be-4454-b1fc-a39002d7b0ff",
     "score_red": 10,
     "score_blue": 7,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "e244e6d8-3c6f-46cb-9d6c-e222b7065401",
@@ -477,7 +516,8 @@
     "blue_2": "0f7eff55-878e-4d8c-a532-77f4e84fc0c8",
     "score_red": 4,
     "score_blue": 10,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "64a71ae3-c41e-4d21-b9b1-03c670cbc149",
@@ -489,7 +529,8 @@
     "blue_2": "ba883124-464e-4026-aae2-6e95390c2602",
     "score_red": 8,
     "score_blue": 10,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "e1e68e63-6e4b-4b7b-8f0b-13b4310b01e9",
@@ -501,7 +542,8 @@
     "blue_2": "72a46bbc-ccb0-4b1a-8951-6d4cf697a028",
     "score_red": 3,
     "score_blue": 10,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "c7967058-6f27-4fb0-8242-41dc95493585",
@@ -513,7 +555,8 @@
     "blue_2": "688fd8d6-9114-442e-aa4a-e46fe74224fb",
     "score_red": 9,
     "score_blue": 10,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "eb685cde-e75c-4200-8752-12a4597e68ac",
@@ -525,7 +568,8 @@
     "blue_2": "94edd336-2233-4cbc-b45a-c66e94669366",
     "score_red": 5,
     "score_blue": 10,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "311d6181-8f77-43a3-962d-0076833a9ed5",
@@ -537,7 +581,8 @@
     "blue_2": "552bfa63-603b-4dc5-b37d-79e5ef833146",
     "score_red": 2,
     "score_blue": 10,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "a12eab5c-9345-4855-8d73-4072177a94a9",
@@ -549,7 +594,8 @@
     "blue_2": "7905c202-9409-497d-95fb-6080f3745fe2",
     "score_red": 10,
     "score_blue": 5,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "2fee36f2-66bb-4ced-aa64-2d499e60e043",
@@ -561,7 +607,8 @@
     "blue_2": "0f7eff55-878e-4d8c-a532-77f4e84fc0c8",
     "score_red": 10,
     "score_blue": 5,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "e6549c72-0483-4a28-a10a-34d35a7b1422",
@@ -573,7 +620,8 @@
     "blue_2": "aeae15e4-9e90-44cb-b2e7-19955d26dfb4",
     "score_red": 10,
     "score_blue": 5,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "1334247b-d505-4df6-82ec-64d9afbfd7b7",
@@ -585,7 +633,8 @@
     "blue_2": "aeae15e4-9e90-44cb-b2e7-19955d26dfb4",
     "score_red": 10,
     "score_blue": 4,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "d90ceae2-124c-43d2-baa3-27bff195db6a",
@@ -597,7 +646,8 @@
     "blue_2": "ba883124-464e-4026-aae2-6e95390c2602",
     "score_red": 10,
     "score_blue": 8,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "dac29999-37e3-4e37-91f2-a0929cb9f515",
@@ -609,7 +659,8 @@
     "blue_2": "688fd8d6-9114-442e-aa4a-e46fe74224fb",
     "score_red": 10,
     "score_blue": 9,
-    "deleted_at": "2026-12-02T11:47:22.338+00:00"
+    "deleted_at": "2026-12-02T11:47:22.338+00:00",
+    "fun": false
   },
   {
     "id": "87a2bc01-59e8-4e58-8e7f-8d25b65d639c",
@@ -621,7 +672,8 @@
     "blue_2": "688fd8d6-9114-442e-aa4a-e46fe74224fb",
     "score_red": 9,
     "score_blue": 10,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "4ffbe99d-481d-4774-a5da-b2eb77668640",
@@ -633,7 +685,8 @@
     "blue_2": "3e8430e2-71be-4454-b1fc-a39002d7b0ff",
     "score_red": 10,
     "score_blue": 5,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "cfc7bcfa-2147-485c-a00e-f94484f0a2a4",
@@ -645,7 +698,8 @@
     "blue_2": null,
     "score_red": 10,
     "score_blue": 7,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "2685cec4-6ceb-4af4-8a93-1c00e8962e49",
@@ -657,7 +711,8 @@
     "blue_2": "ba883124-464e-4026-aae2-6e95390c2602",
     "score_red": 10,
     "score_blue": 7,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "43b2dc47-44ed-42ed-a6e9-4ebb884e5f35",
@@ -669,7 +724,8 @@
     "blue_2": "ba883124-464e-4026-aae2-6e95390c2602",
     "score_red": 1,
     "score_blue": 10,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "a05f7d55-ef77-489b-8dbc-8c8320e3e8cc",
@@ -681,7 +737,8 @@
     "blue_2": "b4339b3f-0667-43cd-a28b-aa3b0e834c78",
     "score_red": 10,
     "score_blue": 8,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "49ff49ba-9ece-4b00-8a80-36a53bed1be4",
@@ -693,7 +750,8 @@
     "blue_2": "3e8430e2-71be-4454-b1fc-a39002d7b0ff",
     "score_red": 10,
     "score_blue": 2,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "590b50cd-5109-4acf-ab7b-b645c1f1ef90",
@@ -705,7 +763,8 @@
     "blue_2": "0c6cd60f-0d17-4a01-812b-6d7d20e4b65f",
     "score_red": 6,
     "score_blue": 10,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "ec24a768-7941-4504-8e7d-48fe2d46b8b5",
@@ -717,7 +776,8 @@
     "blue_2": "e058e664-c2b4-4c22-9d9a-94c98acbe9ad",
     "score_red": 9,
     "score_blue": 10,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "4be1b81b-7fc0-4565-9ede-2f043a4e5a3c",
@@ -729,7 +789,8 @@
     "blue_2": "94edd336-2233-4cbc-b45a-c66e94669366",
     "score_red": 8,
     "score_blue": 10,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "4fd27454-ef24-4f12-b1ea-d3b22854c090",
@@ -741,7 +802,8 @@
     "blue_2": "372793d8-db4c-4c6b-acfc-96b0d9b6f5c4",
     "score_red": 10,
     "score_blue": 4,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "9b4eae2b-64db-4300-8ce2-3720fcd64893",
@@ -753,7 +815,8 @@
     "blue_2": "0f7eff55-878e-4d8c-a532-77f4e84fc0c8",
     "score_red": 10,
     "score_blue": 3,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "98f648a8-aa07-47c0-8226-88faf81a710f",
@@ -765,7 +828,8 @@
     "blue_2": "0f7eff55-878e-4d8c-a532-77f4e84fc0c8",
     "score_red": 9,
     "score_blue": 10,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "5fb4f811-4a17-43d8-b293-405b3818b8f0",
@@ -777,7 +841,8 @@
     "blue_2": "3e8430e2-71be-4454-b1fc-a39002d7b0ff",
     "score_red": 10,
     "score_blue": 4,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "e8bba3df-abaf-4910-8fab-10b92bbafedf",
@@ -789,7 +854,8 @@
     "blue_2": "617ed4ce-d9ec-4dd6-a8c0-f5966e63dead",
     "score_red": 10,
     "score_blue": 3,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "53c964ce-0c93-464c-87e7-1d2858c8bb70",
@@ -801,7 +867,8 @@
     "blue_2": "43621653-e8f2-4222-a4c5-7d63d52497f0",
     "score_red": 3,
     "score_blue": 10,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "29943679-c695-4885-b78f-b21dd462f5dd",
@@ -813,7 +880,8 @@
     "blue_2": "a87ab858-ecdd-453b-ab39-85a684938304",
     "score_red": 10,
     "score_blue": 8,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "5c3e6778-1521-432d-827a-0c1a08ed4cf1",
@@ -825,7 +893,8 @@
     "blue_2": "94edd336-2233-4cbc-b45a-c66e94669366",
     "score_red": 1,
     "score_blue": 10,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "083d274c-49e2-4708-9c0b-c4f00b5f7cf6",
@@ -837,7 +906,8 @@
     "blue_2": "43621653-e8f2-4222-a4c5-7d63d52497f0",
     "score_red": 10,
     "score_blue": 4,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "99c220c1-2d59-4957-a957-a7de3867f3e0",
@@ -849,7 +919,8 @@
     "blue_2": "2860d4ed-9d30-4a0c-8471-405a53b2e4c1",
     "score_red": 10,
     "score_blue": 7,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "b5a14f0d-831a-47a6-8475-5ce84cbef5e0",
@@ -861,7 +932,8 @@
     "blue_2": "e058e664-c2b4-4c22-9d9a-94c98acbe9ad",
     "score_red": 4,
     "score_blue": 10,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "3a48762b-fb82-4694-97a3-c63760beadce",
@@ -873,7 +945,8 @@
     "blue_2": "e058e664-c2b4-4c22-9d9a-94c98acbe9ad",
     "score_red": 4,
     "score_blue": 10,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "9b1d6121-469c-44f1-9e76-fcce3256556d",
@@ -885,7 +958,8 @@
     "blue_2": "ba883124-464e-4026-aae2-6e95390c2602",
     "score_red": 9,
     "score_blue": 10,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "ed033718-dc66-4006-a901-ed641485958f",
@@ -897,7 +971,8 @@
     "blue_2": "688fd8d6-9114-442e-aa4a-e46fe74224fb",
     "score_red": 10,
     "score_blue": 4,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "8871a85e-6ecf-405a-84eb-b385d9030db3",
@@ -909,7 +984,8 @@
     "blue_2": "a87ab858-ecdd-453b-ab39-85a684938304",
     "score_red": 10,
     "score_blue": 9,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "6b3a872f-1a87-4181-bce2-694a76db233b",
@@ -921,7 +997,8 @@
     "blue_2": "ba883124-464e-4026-aae2-6e95390c2602",
     "score_red": 10,
     "score_blue": 4,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "cec550fe-5261-4712-9067-1ea64a78841a",
@@ -933,7 +1010,8 @@
     "blue_2": "ba883124-464e-4026-aae2-6e95390c2602",
     "score_red": 10,
     "score_blue": 9,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "97703feb-f8c8-4d57-b5e5-a9b97465a737",
@@ -945,7 +1023,8 @@
     "blue_2": "ba883124-464e-4026-aae2-6e95390c2602",
     "score_red": 9,
     "score_blue": 10,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "53818fbf-35d1-40de-afec-68353df7a3a0",
@@ -957,7 +1036,8 @@
     "blue_2": "b4339b3f-0667-43cd-a28b-aa3b0e834c78",
     "score_red": 10,
     "score_blue": 9,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "28287d6c-525f-487e-b495-0d4bb40e36df",
@@ -969,7 +1049,8 @@
     "blue_2": "3e8430e2-71be-4454-b1fc-a39002d7b0ff",
     "score_red": 10,
     "score_blue": 7,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "5cade844-3c97-4b80-a4c4-37dd90af6e5f",
@@ -981,7 +1062,8 @@
     "blue_2": "a36e595b-4a09-4004-8df4-1a5a5065d373",
     "score_red": 9,
     "score_blue": 10,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "f94ad5ab-28b3-4c69-ba31-48ea9aed88c5",
@@ -993,7 +1075,8 @@
     "blue_2": "3e8430e2-71be-4454-b1fc-a39002d7b0ff",
     "score_red": 10,
     "score_blue": 3,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "fee015f4-615b-4eb0-9459-4f4aec084f2c",
@@ -1005,7 +1088,8 @@
     "blue_2": "ba883124-464e-4026-aae2-6e95390c2602",
     "score_red": 10,
     "score_blue": 6,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "57fdcf14-43d9-496e-a0e7-2467ac3edf87",
@@ -1017,7 +1101,8 @@
     "blue_2": "3e8430e2-71be-4454-b1fc-a39002d7b0ff",
     "score_red": 10,
     "score_blue": 4,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "31d603de-e95d-47fb-854b-71cc2dfd5942",
@@ -1029,7 +1114,8 @@
     "blue_2": "7905c202-9409-497d-95fb-6080f3745fe2",
     "score_red": 10,
     "score_blue": 6,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "6eef9757-47fd-475f-a39b-9e87e6c123a5",
@@ -1041,7 +1127,8 @@
     "blue_2": "dcd43442-ff6b-4ac0-b3f3-dd0003cf9909",
     "score_red": 6,
     "score_blue": 10,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "69f224f7-4f5f-4433-837a-674277aa2a13",
@@ -1053,7 +1140,8 @@
     "blue_2": "3e8430e2-71be-4454-b1fc-a39002d7b0ff",
     "score_red": 5,
     "score_blue": 10,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   },
   {
     "id": "9cc710f2-04f9-49b5-9f56-913f3f6e27ad",
@@ -1065,6 +1153,7 @@
     "blue_2": "ba883124-464e-4026-aae2-6e95390c2602",
     "score_red": 10,
     "score_blue": 5,
-    "deleted_at": null
+    "deleted_at": null,
+    "fun": false
   }
 ]
