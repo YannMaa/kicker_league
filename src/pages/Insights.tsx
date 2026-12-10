@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { formatLk } from '../lib/rating';
+import { formatLk, type PlayerStats } from '../lib/rating';
 import { useLeague } from '../lib/store';
 import { bestDuo, biggestRivalry, duoStats, labStats, records, worstDuo } from '../lib/insights';
 import { Avatar } from '../components/Avatar';
@@ -36,6 +36,14 @@ export function Insights() {
       <Avatar player={P(id)} size={44} />
       <div><div className="font-extrabold">{pn(id)}</div><div className="text-sm text-white/70">{extra}</div></div>
     </Link>
+  );
+
+  /** Alle gleichauf liegenden Spieler untereinander */
+  const Many = ({ list, extra }: { list: PlayerStats[]; extra: (s: PlayerStats) => string }) => (
+    <div className="space-y-2">
+      {list.length > 1 && <div className="text-xs font-bold text-yellow-300">{list.length} players tied</div>}
+      {list.map((s) => <One key={s.playerId} id={s.playerId} extra={extra(s)} />)}
+    </div>
   );
 
   if (!games.length) return <p className="pitch-card text-center">Once the first matches are logged, insights will show up here. 💡</p>;
@@ -77,9 +85,10 @@ export function Insights() {
 
       <Section title="Records">
         <div className="grid gap-3">
-          {rec.mostWins && <Card emoji="🏆" title="Most wins"><One id={rec.mostWins.playerId} extra={`${rec.mostWins.wins} wins`} /></Card>}
-          {rec.mostGames && <Card emoji="🔁" title="Table regular"><One id={rec.mostGames.playerId} extra={`${rec.mostGames.games} matches`} /></Card>}
-          {rec.longestStreak && <Card emoji="🔥" title="Longest win streak"><One id={rec.longestStreak.playerId} extra={`${rec.longestStreak.longestWinStreak} wins in a row`} /></Card>}
+          {rec.mostWins.length > 0 && <Card emoji="🏆" title="Most wins"><Many list={rec.mostWins} extra={(s) => `${s.wins} wins`} /></Card>}
+          {rec.mostGames.length > 0 && <Card emoji="🔁" title="Table regular"><Many list={rec.mostGames} extra={(s) => `${s.games} matches`} /></Card>}
+          {rec.longestStreak.length > 0 && <Card emoji="🔥" title="Longest win streak"><Many list={rec.longestStreak} extra={(s) => `${s.longestWinStreak} wins in a row`} /></Card>}
+          {rec.longestLossStreak.length > 0 && <Card emoji="🥶" title="Longest losing streak"><Many list={rec.longestLossStreak} extra={(s) => `${s.longestLossStreak} losses in a row`} /></Card>}
           {rec.underdog && <Card emoji="🐶" title="Biggest underdog win"><GameRow game={rec.underdog.game} /><div className="mt-1 text-xs text-white/70">LK gap: {rec.underdog.lkGap.toFixed(1)}</div></Card>}
           {rec.biggestWin && <Card emoji="💥" title="Biggest win"><GameRow game={rec.biggestWin} /></Card>}
           <Card emoji="⚫⚪" title="Black vs. White">

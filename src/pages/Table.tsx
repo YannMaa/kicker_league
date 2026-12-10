@@ -1,16 +1,44 @@
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
+import { NO_LAB, filterByLab } from '../lib/insights';
 import { useLeague } from '../lib/store';
 import { LK_WEEKLY_SURCHARGE, formatLk, sortRanking } from '../lib/rating';
 import { Avatar } from '../components/Avatar';
 import { Diff, FormDots } from '../components/Form';
 
 export function Table() {
-  const { league, playersById, labsById } = useLeague();
+  const { league, playersById, labsById, labs } = useLeague();
+  const [params, setParams] = useSearchParams();
   const all = [...league.players.values()];
-  const rows = sortRanking(all);
+  const ranked = sortRanking(all);
+  // nur Labs mit aktiven Spielern anbieten
+  const usedLabs = labs
+    .filter((l) => all.some((s) => playersById.get(s.playerId)?.lab_id === l.id))
+    .sort((a, b) => a.name.localeCompare(b.name));
+  const hasNoLab = all.some((s) => !playersById.get(s.playerId)?.lab_id);
+  const requested = params.get('lab') ?? '';
+  const lab = requested === NO_LAB || usedLabs.some((l) => l.id === requested) ? requested : '';
+  const rows = filterByLab(ranked, playersById, lab);
+  const pickLab = (v: string) => setParams(v ? { lab: v } : {}, { replace: true });
   return (
     <div>
       <h1 className="mb-3 font-score text-4xl tracking-wider drop-shadow">Table</h1>
+      <label className="mb-1 block text-sm font-bold uppercase tracking-widest text-white/80" htmlFor="lab-filter">
+        Lab
+      </label>
+      <select id="lab-filter" className="input mb-3" value={lab} onChange={(e) => pickLab(e.target.value)}>
+        <option value="">All labs</option>
+        {usedLabs.map((l) => (
+          <option key={l.id} value={l.id}>
+            {l.name}
+          </option>
+        ))}
+        {hasNoLab && <option value={NO_LAB}>No lab / guest</option>}
+      </select>
+      {lab && (
+        <p className="mb-2 text-xs text-white/70">
+          Places are counted within this lab ({rows.length} {rows.length === 1 ? 'player' : 'players'}).
+        </p>
+      )}
       <div className="overflow-x-auto rounded-2xl border-2 border-white/70 bg-black/20">
         <table className="w-full min-w-[30rem] text-sm">
           <thead className="bg-black/40 text-xs uppercase tracking-wider text-white/80">

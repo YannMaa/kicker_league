@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { api } from '../lib/api';
 import { useLeague } from '../lib/store';
-import { playerRelations } from '../lib/insights';
+import { playerRelations, sideStats } from '../lib/insights';
 import { formatLk, sideOf } from '../lib/rating';
 import { Avatar } from '../components/Avatar';
 import { LkChart } from '../components/LkChart';
@@ -32,6 +32,10 @@ export function Profile() {
 
   const mine = games.filter((g) => sideOf(g, p.id));
   const rel = playerRelations(p.id, games);
+  const sides = sideStats(p.id, games);
+  const sideLine = (label: string, x: { games: number; wins: number }) =>
+    `${label}: ${x.wins}/${x.games} wins${x.games ? ` (${Math.round((100 * x.wins) / x.games)}%)` : ''}`;
+  const streak = s.currentStreak;
   const name = (pid: string) => playersById.get(pid)?.name ?? '?';
   const stat = (label: string, value: string | number) => (
     <div className="rounded-xl bg-black/25 p-2 text-center">
@@ -90,7 +94,27 @@ export function Profile() {
           <div>🤝 Best partner: <b>{rel.bestPartner ? `${name(rel.bestPartner.playerId)} (${rel.bestPartner.wins}/${rel.bestPartner.games} wins)` : 'still open'}</b></div>
           <div>😱 Nemesis: <b>{rel.nemesis ? `${name(rel.nemesis.playerId)} (${rel.nemesis.wins}:${rel.nemesis.losses})` : 'none'}</b></div>
           <div>🍰 Favorite victim: <b>{rel.favoriteVictim ? `${name(rel.favoriteVictim.playerId)} (${rel.favoriteVictim.wins}:${rel.favoriteVictim.losses})` : 'none'}</b></div>
-          <div>🔥 Longest win streak: <b>{s.longestWinStreak}</b> · Goals: <b>{s.goalsFor}:{s.goalsAgainst}</b></div>
+        </div>
+      </Section>
+      <Section title="Streaks & sides">
+        <div className="pitch-card space-y-2 text-sm">
+          <div>
+            {streak.type === 'W' ? '🔥' : streak.type === 'L' ? '🥶' : '⏳'} Current streak:{' '}
+            <b>
+              {streak.type
+                ? `${streak.length} ${streak.type === 'W' ? (streak.length === 1 ? 'win' : 'wins') : streak.length === 1 ? 'loss' : 'losses'} in a row`
+                : 'no matches yet'}
+            </b>
+          </div>
+          <div>🏅 Longest win streak: <b>{s.longestWinStreak}</b> · 🧊 Longest losing streak: <b>{s.longestLossStreak}</b></div>
+          <div>⚽ Goals: <b>{s.goalsFor}:{s.goalsAgainst}</b></div>
+          <div>
+            {sideLine('⚫ Black', sides.red)} · {sideLine('⚪ White', sides.blue)}
+          </div>
+          <div>
+            ↔️ Better side:{' '}
+            <b>{sides.better === 'red' ? 'Black ⚫' : sides.better === 'blue' ? 'White ⚪' : 'no preference yet'}</b>
+          </div>
         </div>
       </Section>
       <Section title="Matches">

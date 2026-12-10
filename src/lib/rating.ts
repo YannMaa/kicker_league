@@ -49,6 +49,7 @@ export interface PlayerStats {
   form: Result[];
   currentStreak: { type: Result | null; length: number };
   longestWinStreak: number;
+  longestLossStreak: number;
   lastPlayed: string | null;
   /** durch das Advents-Glücksrad gewonnene LK (Summe) */
   adventBonus: number;
@@ -152,6 +153,7 @@ function emptyStats(playerId: string): PlayerStats {
     form: [],
     currentStreak: { type: null, length: 0 },
     longestWinStreak: 0,
+    longestLossStreak: 0,
     lastPlayed: null,
     adventBonus: 0,
   };
@@ -267,6 +269,7 @@ export function computeLeague(
         if (p.currentStreak.type === r) p.currentStreak.length++;
         else p.currentStreak = { type: r, length: 1 };
         if (r === 'W') p.longestWinStreak = Math.max(p.longestWinStreak, p.currentStreak.length);
+        else p.longestLossStreak = Math.max(p.longestLossStreak, p.currentStreak.length);
         p.lastPlayed = g.created_at;
         if (won) {
           const before = p.lk;

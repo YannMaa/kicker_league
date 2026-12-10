@@ -197,9 +197,11 @@ export function labStats(labs: Lab[], players: Player[], league: LeagueStats): L
 export interface Records {
   totalGames: number;
   totalGoals: number;
-  mostWins: PlayerStats | null;
-  mostGames: PlayerStats | null;
-  longestStreak: PlayerStats | null;
+  /** Alle Spieler mit dem Höchstwert (Gleichstand = mehrere) */
+  mostWins: PlayerStats[];
+  mostGames: PlayerStats[];
+  longestStreak: PlayerStats[];
+  longestLossStreak: PlayerStats[];
   biggestWin: Game | null;
   shutouts: Game[];
   underdog: { game: Game; lkGap: number } | null;
@@ -208,8 +210,11 @@ export interface Records {
 
 export function records(games: Game[], league: LeagueStats): Records {
   const active = [...league.players.values()].filter((s) => s.games > 0);
-  const pick = (f: (s: PlayerStats) => number) =>
-    active.length ? [...active].sort((a, b) => f(b) - f(a))[0] : null;
+  /** alle mit dem Höchstwert, sofern er mindestens `min` ist; nach Name/ID stabil sortiert */
+  const allTop = (f: (s: PlayerStats) => number, min: number) => {
+    const best = Math.max(0, ...active.map(f));
+    return best < min ? [] : active.filter((s) => f(s) === best).sort((a, b) => a.playerId.localeCompare(b.playerId));
+  };
 
   const chrono = sortGamesChrono(games);
   let biggestWin: Game | null = null;
@@ -223,19 +228,50 @@ export function records(games: Game[], league: LeagueStats): Records {
     const r = league.gameRatings.get(g.id);
     if (r && r.lkDiff > 0 && (!underdog || r.lkDiff > underdog.lkGap)) underdog = { game: g, lkGap: r.lkDiff };
   }
-  const mostWins = pick((s) => s.wins);
-  const longestStreak = pick((s) => s.longestWinStreak);
   return {
     totalGames: games.length,
     totalGoals: games.reduce((s, g) => s + g.score_red + g.score_blue, 0),
-    mostWins: mostWins && mostWins.wins > 0 ? mostWins : null,
-    mostGames: pick((s) => s.games),
-    longestStreak: longestStreak && longestStreak.longestWinStreak > 1 ? longestStreak : null,
+    mostWins: allTop((s) => s.wins, 1),
+    mostGames: allTop((s) => s.games, 1),
+    longestStreak: allTop((s) => s.longestWinStreak, 2),
+    longestLossStreak: allTop((s) => s.longestLossStreak, 2),
     biggestWin,
     shutouts: chrono.filter((g) => g.score_red === 0 || g.score_blue === 0).reverse(),
     underdog,
     sides,
   };
+}
+
+// ---------------------------------------------------------------- Seiten (Black/White)
+export interface SideStat {
+  games: number;
+  wins: number;
+}
+/** Spiele und Siege je Seite. Intern: red = Black, blue = White. */
+export function sideStats(playerId: string, games: Game[]): { red: SideStat; blue: SideStat; better: 'red' | 'blue' | null } {
+  const out = { red: { games: 0, wins: 0 }, blue: { games: 0, wins: 0 } };
+  for (const g of games) {
+    const side = sideOf(g, playerId);
+    if (!side) continue;
+    out[side].games++;
+    if (winnerOf(g) === side) out[side].wins++;
+  }
+  const rate = (x: SideStat) => x.wins / x.games;
+  let better: 'red' | 'blue' | null = null;
+  if (out.red.games >= 2 && out.blue.games >= 2 && rate(out.red) !== rate(out.blue))
+    better = rate(out.red) > rate(out.blue) ? 'red' : 'blue';
+  return { ...out, better };
+}
+
+// ---------------------------------------------------------------- Tabelle nach Lab
+export const NO_LAB = 'none';
+/** Filtert das (bereits sortierte) Ranking nach Lab; '' = alle, NO_LAB = ohne Lab. Plätze zählen danach neu. */
+export function filterByLab(rows: PlayerStats[], players: Map<string, Player>, lab: string): PlayerStats[] {
+  if (!lab) return rows;
+  return rows.filter((s) => {
+    const labId = players.get(s.playerId)?.lab_id ?? null;
+    return lab === NO_LAB ? !labId : labId === lab;
+  });
 }
 
 // ---------------------------------------------------------------- Text helpers

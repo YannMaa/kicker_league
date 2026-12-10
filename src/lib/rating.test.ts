@@ -4,6 +4,9 @@ import { readFileSync } from 'node:fs';
 import { PRIZES, berlinDate, drawPrize, isAdventOpen, isXmasTheme, rotationFor, segments } from './advent';
 import { LK_START, bayesRate, computeLeague, formatLk, hurdleH, pointsP, sortRanking } from './rating';
 import {
+  NO_LAB,
+  filterByLab,
+  sideStats,
   bestDuo,
   biggestRivalry,
   duoStats,
@@ -262,5 +265,52 @@ describe('Adventskalender', () => {
     expect(isAdventOpen(new Date('2026-12-24T23:01:00Z'))).toBe(false);
     expect(isXmasTheme(new Date('2027-01-06T12:00:00Z'))).toBe(true);
     expect(isXmasTheme(new Date('2027-01-07T12:00:00Z'))).toBe(false);
+  });
+});
+
+describe('Statistik-Erweiterungen', () => {
+  const players = [P('a', 'L1'), P('b', 'L1'), P('c', 'L2'), P('d')];
+  const byId = new Map(players.map((p) => [p.id, p]));
+  // a und b je 2 Siege (Gleichstand), c verliert 3× in Folge
+  const games = [
+    G(['a'], ['c'], 10, 1, 1),
+    G(['b'], ['c'], 10, 2, 1),
+    G(['a'], ['c'], 10, 3, 2),
+    G(['c'], ['b'], 4, 10, 2),
+    G(['d'], ['c'], 2, 10, 3),
+  ];
+  const league = computeLeague(players, games, SAME_WEEK);
+
+  it('Gleichstände: alle Spieler mit den meisten Siegen', () => {
+    expect(records(games, league).mostWins.map((s) => s.playerId)).toEqual(['a', 'b']);
+  });
+  it('Niederlagenserie', () => {
+    expect(league.players.get('c')!.longestLossStreak).toBe(4);
+    expect(league.players.get('c')!.currentStreak).toEqual({ type: 'W', length: 1 });
+    expect(records(games, league).longestLossStreak.map((s) => s.playerId)).toEqual(['c']);
+  });
+  it('Seitenstatistik (red = Black, blue = White)', () => {
+    const c = sideStats('c', games);
+    expect(c.red).toEqual({ games: 1, wins: 0 });
+    expect(c.blue).toEqual({ games: 4, wins: 1 });
+    expect(c.better).toBeNull(); // auf Black nur 1 Spiel → noch keine Aussage
+    expect(sideStats('a', games).better).toBeNull(); // nur eine Seite gespielt
+    const more = [
+      G(['x'], ['y'], 10, 1, 1),
+      G(['x'], ['y'], 10, 2, 1),
+      G(['y'], ['x'], 10, 3, 2),
+      G(['y'], ['x'], 4, 10, 2),
+      G(['y'], ['x'], 10, 4, 2),
+    ];
+    const x = sideStats('x', more);
+    expect(x).toEqual({ red: { games: 2, wins: 2 }, blue: { games: 3, wins: 1 }, better: 'red' });
+  });
+  it('Lab-Filter: nur Lab-Mitglieder, Reihenfolge bleibt', () => {
+    const ranked = sortRanking([...league.players.values()]);
+    const l1 = filterByLab(ranked, byId, 'L1');
+    expect(l1.map((s) => s.playerId).sort()).toEqual(['a', 'b']);
+    expect(l1.map((s) => s.playerId)).toEqual(ranked.filter((s) => ['a', 'b'].includes(s.playerId)).map((s) => s.playerId));
+    expect(filterByLab(ranked, byId, NO_LAB).map((s) => s.playerId)).toEqual(['d']);
+    expect(filterByLab(ranked, byId, '')).toHaveLength(4);
   });
 });
