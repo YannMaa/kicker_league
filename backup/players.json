@@ -390,5 +390,19 @@
       "hairColor": "4a312c",
       "skinColor": "ffdbb4"
     }
+  },
+  {
+    "id": "11919dd5-333a-4991-b237-471de6efa8d8",
+    "name": "Gambi",
+    "lab_id": "2f9c8d2c-c2e8-4860-b84f-9cc61b54ada0",
+    "avatar_style": "avataaars",
+    "avatar_seed": "ifgbaymk",
+    "created_at": "2026-12-11T11:49:51.214869+00:00",
+    "archived_at": null,
+    "avatar_options": {
+      "mood": "angry",
+      "hairColor": "4a312c",
+      "skinColor": "edb98a"
+    }
   }
 ]
