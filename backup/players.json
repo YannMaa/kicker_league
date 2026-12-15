@@ -404,5 +404,173 @@
       "hairColor": "4a312c",
       "skinColor": "edb98a"
     }
+  },
+  {
+    "id": "46bbbaad-b6ab-481e-a687-b2d0e5e463cf",
+    "name": "Richard Dietzsch",
+    "lab_id": "4b9debd9-5631-42a0-a192-d19b7cbc5b19",
+    "avatar_style": "avataaars",
+    "avatar_seed": "r2y808rw",
+    "created_at": "2026-12-15T16:08:38.94728+00:00",
+    "archived_at": null,
+    "avatar_options": {
+      "mood": "relaxed",
+      "hairColor": "d6b370",
+      "skinColor": "edb98a"
+    }
+  },
+  {
+    "id": "c9a1af4e-9ffe-4ab3-aa7e-fc8d012dfdcf",
+    "name": "Pablo Nieth",
+    "lab_id": "2f9c8d2c-c2e8-4860-b84f-9cc61b54ada0",
+    "avatar_style": "avataaars",
+    "avatar_seed": "gjyftszx",
+    "created_at": "2026-12-15T16:23:34.331493+00:00",
+    "archived_at": null,
+    "avatar_options": {
+      "mood": "angry",
+      "hairColor": "4a312c",
+      "skinColor": "edb98a"
+    }
+  },
+  {
+    "id": "423fd6e7-1224-41ed-bfcc-d50d0109dd58",
+    "name": "Marc",
+    "lab_id": "55a16fbe-22b0-4196-8a83-7ab4c85c5155",
+    "avatar_style": "avataaars",
+    "avatar_seed": "ph4yprh9",
+    "created_at": "2026-12-15T18:07:42.976102+00:00",
+    "archived_at": null,
+    "avatar_options": {
+      "mood": "happy",
+      "hairColor": "4a312c",
+      "skinColor": "edb98a"
+    }
+  },
+  {
+    "id": "f14f590b-0ad6-4386-95ef-b905b92ec8fa",
+    "name": "Fabian",
+    "lab_id": "4c9eb84b-80f6-4616-9484-b15e3006473a",
+    "avatar_style": "avataaars",
+    "avatar_seed": "lpw7l22c",
+    "created_at": "2026-12-15T18:09:20.26837+00:00",
+    "archived_at": null,
+    "avatar_options": {
+      "mood": "happy",
+      "hairColor": "4a312c",
+      "skinColor": "edb98a"
+    }
+  },
+  {
+    "id": "da023f28-d1bb-4f6e-93b6-94540489fce2",
+    "name": "Paul",
+    "lab_id": "4c9eb84b-80f6-4616-9484-b15e3006473a",
+    "avatar_style": "adventurer",
+    "avatar_seed": "i9qk3lnu",
+    "created_at": "2026-12-15T18:47:37.864119+00:00",
+    "archived_at": null,
+    "avatar_options": {
+      "mood": "happy",
+      "hairColor": "4a312c",
+      "skinColor": "edb98a"
+    }
+  },
+  {
+    "id": "d654afd6-a828-4343-98bb-f4ea99d58b64",
+    "name": "Markus",
+    "lab_id": "b2bd1c35-aaf2-4973-8cf2-cef3d368603f",
+    "avatar_style": "adventurer",
+    "avatar_seed": "l42b59zd",
+    "created_at": "2026-12-15T19:29:23.537101+00:00",
+    "archived_at": null,
+    "avatar_options": {
+      "mood": "cool",
+      "hairColor": "a55728",
+      "skinColor": "ffdbb4"
+    }
+  },
+  {
+    "id": "2f632866-f4f3-4c6d-8272-baa8ff76e2ef",
+    "name": "Nicole",
+    "lab_id": "de8b7297-41b3-44d9-82e6-ea95e6b85c78",
+    "avatar_style": "adventurer",
+    "avatar_seed": "i0euhq4p",
+    "created_at": "2026-12-15T19:59:49.584925+00:00",
+    "archived_at": null,
+    "avatar_options": {
+      "mood": "relaxed",
+      "hairColor": "a55728",
+      "skinColor": "edb98a"
+    }
+  },
+  {
+    "id": "416ef0f2-6e80-40d3-a720-45eb61699d16",
+    "name": "Anki",
+    "lab_id": "cde0a800-021a-4215-9068-707aa8f3e191",
+    "avatar_style": "avataaars",
+    "avatar_seed": "b4vrdttw",
+    "created_at": "2026-12-15T20:53:35.359307+00:00",
+    "archived_at": null,
+    "avatar_options": {
+      "mood": "cool",
+      "hairColor": "f59797",
+      "skinColor": "edb98a"
+    }
+  },
+  {
+    "id": "faab08f6-cdab-4983-95de-151639897ba4",
+    "name": "Helena",
+    "lab_id": "b2bd1c35-aaf2-4973-8cf2-cef3d368603f",
+    "avatar_style": "adventurer",
+    "avatar_seed": "ldnkleg0",
+    "created_at": "2026-12-15T21:08:42.148642+00:00",
+    "archived_at": null,
+    "avatar_options": {
+      "mood": "happy",
+      "hairColor": "4a312c",
+      "skinColor": "edb98a"
+    }
+  },
+  {
+    "id": "38d95c8f-04a1-4189-b71d-8fe40ef5816b",
+    "name": "Flo H",
+    "lab_id": "e994f7cb-390a-4d88-bfb1-bde3f1e1fc52",
+    "avatar_style": "adventurer",
+    "avatar_seed": "3v3egakb",
+    "created_at": "2026-12-15T21:09:47.311142+00:00",
+    "archived_at": null,
+    "avatar_options": {
+      "mood": "happy",
+      "hairColor": "4a312c",
+      "skinColor": "edb98a"
+    }
+  },
+  {
+    "id": "6f1cb169-379a-40c1-993d-200f421e482a",
+    "name": "Erik",
+    "lab_id": "55a16fbe-22b0-4196-8a83-7ab4c85c5155",
+    "avatar_style": "adventurer",
+    "avatar_seed": "mingas8r",
+    "created_at": "2026-12-15T22:07:17.912117+00:00",
+    "archived_at": null,
+    "avatar_options": {
+      "mood": "relaxed",
+      "hairColor": "a55728",
+      "skinColor": "edb98a"
+    }
+  },
+  {
+    "id": "e213c981-ec25-4027-8b5d-7acdf09af5c1",
+    "name": "Robert Trichter",
+    "lab_id": "de8b7297-41b3-44d9-82e6-ea95e6b85c78",
+    "avatar_style": "adventurer",
+    "avatar_seed": "ef6z69km",
+    "created_at": "2026-12-15T22:38:00.421434+00:00",
+    "archived_at": null,
+    "avatar_options": {
+      "mood": "happy",
+      "hairColor": "4a312c",
+      "skinColor": "edb98a"
+    }
   }
 ]

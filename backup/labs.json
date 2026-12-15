@@ -28,5 +28,30 @@
     "id": "2f9c8d2c-c2e8-4860-b84f-9cc61b54ada0",
     "name": "Arbeitsamt",
     "created_at": "2026-12-11T11:49:51.119385+00:00"
+  },
+  {
+    "id": "4b9debd9-5631-42a0-a192-d19b7cbc5b19",
+    "name": "HTA-IT",
+    "created_at": "2026-12-15T16:08:38.726528+00:00"
+  },
+  {
+    "id": "55a16fbe-22b0-4196-8a83-7ab4c85c5155",
+    "name": "Computational Imaging Lab",
+    "created_at": "2026-12-15T18:07:42.768257+00:00"
+  },
+  {
+    "id": "4c9eb84b-80f6-4616-9484-b15e3006473a",
+    "name": "Bionets",
+    "created_at": "2026-12-15T18:09:20.152197+00:00"
+  },
+  {
+    "id": "de8b7297-41b3-44d9-82e6-ea95e6b85c78",
+    "name": "MaDlab",
+    "created_at": "2026-12-15T19:59:49.459438+00:00"
+  },
+  {
+    "id": "e994f7cb-390a-4d88-bfb1-bde3f1e1fc52",
+    "name": "AIROB",
+    "created_at": "2026-12-15T21:09:47.194531+00:00"
   }
 ]
