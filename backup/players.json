@@ -600,5 +600,33 @@
       "hairColor": "a55728",
       "skinColor": "edb98a"
     }
+  },
+  {
+    "id": "35d5a0a4-0a0e-4769-8214-c34568005d27",
+    "name": "Nils",
+    "lab_id": "55a16fbe-22b0-4196-8a83-7ab4c85c5155",
+    "avatar_style": "adventurer",
+    "avatar_seed": "ff3xz2tv",
+    "created_at": "2026-12-16T14:38:29.624712+00:00",
+    "archived_at": null,
+    "avatar_options": {
+      "mood": "happy",
+      "hairColor": "4a312c",
+      "skinColor": "edb98a"
+    }
+  },
+  {
+    "id": "4e665f96-e999-45a3-ac2f-65869a1c9d27",
+    "name": "Felix",
+    "lab_id": "5a031ed2-f65c-430a-8ae0-59e681a409ad",
+    "avatar_style": "adventurer",
+    "avatar_seed": "4eijjd9q",
+    "created_at": "2026-12-16T15:22:36.481221+00:00",
+    "archived_at": null,
+    "avatar_options": {
+      "mood": "relaxed",
+      "hairColor": "a55728",
+      "skinColor": "ffdbb4"
+    }
   }
 ]
