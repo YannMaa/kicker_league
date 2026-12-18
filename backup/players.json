@@ -628,5 +628,33 @@
       "hairColor": "a55728",
       "skinColor": "ffdbb4"
     }
+  },
+  {
+    "id": "6e4de29f-d556-4f6c-bfd6-bf5d96221918",
+    "name": "Teodora",
+    "lab_id": "5a031ed2-f65c-430a-8ae0-59e681a409ad",
+    "avatar_style": "adventurer",
+    "avatar_seed": "n5wb38n3",
+    "created_at": "2026-12-17T14:44:54.903787+00:00",
+    "archived_at": null,
+    "avatar_options": {
+      "mood": "happy",
+      "hairColor": "4a312c",
+      "skinColor": "edb98a"
+    }
+  },
+  {
+    "id": "de97c7a7-f0cc-49f4-9a36-4b8cd3c6c7ca",
+    "name": "Falguni",
+    "lab_id": null,
+    "avatar_style": "adventurer",
+    "avatar_seed": "j44vrjyb",
+    "created_at": "2026-12-17T14:45:40.940564+00:00",
+    "archived_at": null,
+    "avatar_options": {
+      "mood": "happy",
+      "hairColor": "4a312c",
+      "skinColor": "edb98a"
+    }
   }
 ]
