@@ -656,5 +656,47 @@
       "hairColor": "4a312c",
       "skinColor": "edb98a"
     }
+  },
+  {
+    "id": "af5c265e-1033-4497-ba5e-cf1db22b5f7f",
+    "name": "Domi",
+    "lab_id": "b2bd1c35-aaf2-4973-8cf2-cef3d368603f",
+    "avatar_style": "avataaars",
+    "avatar_seed": "htmdexfg",
+    "created_at": "2026-12-18T22:52:57.399417+00:00",
+    "archived_at": null,
+    "avatar_options": {
+      "mood": "relaxed",
+      "hairColor": "4a312c",
+      "skinColor": "edb98a"
+    }
+  },
+  {
+    "id": "16af692f-de59-4fe6-a76b-edfcb7e80c6c",
+    "name": "Alessandro",
+    "lab_id": "b2bd1c35-aaf2-4973-8cf2-cef3d368603f",
+    "avatar_style": "avataaars",
+    "avatar_seed": "p3nyx34p",
+    "created_at": "2026-12-18T22:54:40.17597+00:00",
+    "archived_at": null,
+    "avatar_options": {
+      "mood": "cool",
+      "hairColor": "4a312c",
+      "skinColor": "edb98a"
+    }
+  },
+  {
+    "id": "14e7c01e-a69a-43e5-b6c1-168d919bdf5e",
+    "name": "Nele",
+    "lab_id": null,
+    "avatar_style": "adventurer",
+    "avatar_seed": "p01ayioz",
+    "created_at": "2026-12-18T23:51:32.902161+00:00",
+    "archived_at": null,
+    "avatar_options": {
+      "mood": "happy",
+      "hairColor": "4a312c",
+      "skinColor": "edb98a"
+    }
   }
 ]
