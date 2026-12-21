@@ -803,5 +803,54 @@
     "spin_date": "2026-12-19",
     "bonus": 0.3,
     "created_at": "2026-12-19T10:01:40.782949+00:00"
+  },
+  {
+    "id": "82fd6f42-916c-4e69-994b-dc385585e7c0",
+    "player_id": "0f7eff55-878e-4d8c-a532-77f4e84fc0c8",
+    "spin_date": "2026-12-20",
+    "bonus": 1,
+    "created_at": "2026-12-20T09:38:44.90012+00:00"
+  },
+  {
+    "id": "c81d7a04-91aa-45ed-aefb-b14be824c912",
+    "player_id": "2e0617d6-9eb3-4f0e-8f80-91ee671bff49",
+    "spin_date": "2026-12-20",
+    "bonus": 0.5,
+    "created_at": "2026-12-20T15:00:38.311459+00:00"
+  },
+  {
+    "id": "2e6f1b49-915a-442a-b8f3-cf3cdd104026",
+    "player_id": "3e8430e2-71be-4454-b1fc-a39002d7b0ff",
+    "spin_date": "2026-12-20",
+    "bonus": 0.2,
+    "created_at": "2026-12-20T15:14:52.237739+00:00"
+  },
+  {
+    "id": "94e05906-871b-4f06-add3-1b301131b536",
+    "player_id": "dcd43442-ff6b-4ac0-b3f3-dd0003cf9909",
+    "spin_date": "2026-12-20",
+    "bonus": 0.3,
+    "created_at": "2026-12-20T19:01:24.638566+00:00"
+  },
+  {
+    "id": "fdcf754b-c78e-4bc7-8cf9-34aa0393b40e",
+    "player_id": "3e8430e2-71be-4454-b1fc-a39002d7b0ff",
+    "spin_date": "2026-12-21",
+    "bonus": 0.1,
+    "created_at": "2026-12-21T08:55:15.634192+00:00"
+  },
+  {
+    "id": "436b4d53-3a0b-449c-be1d-001d3ad422d1",
+    "player_id": "2e0617d6-9eb3-4f0e-8f80-91ee671bff49",
+    "spin_date": "2026-12-21",
+    "bonus": 0.1,
+    "created_at": "2026-12-21T10:11:23.100537+00:00"
+  },
+  {
+    "id": "8fe1edb5-9dc6-4feb-af84-199260eb28e0",
+    "player_id": "0f7eff55-878e-4d8c-a532-77f4e84fc0c8",
+    "spin_date": "2026-12-21",
+    "bonus": 0.3,
+    "created_at": "2026-12-21T10:22:41.786695+00:00"
   }
 ]
