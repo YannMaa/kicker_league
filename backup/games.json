@@ -1922,5 +1922,31 @@
     "score_blue": 10,
     "deleted_at": null,
     "fun": false
+  },
+  {
+    "id": "ac0d39dd-d7a5-4acf-b8c6-0c97f7caa29c",
+    "created_at": "2026-12-21T11:53:07.213127+00:00",
+    "mode": "2v2",
+    "red_1": "dcd43442-ff6b-4ac0-b3f3-dd0003cf9909",
+    "red_2": "495ff55b-11a1-4bf0-9210-f2868833a384",
+    "blue_1": "3e8430e2-71be-4454-b1fc-a39002d7b0ff",
+    "blue_2": "0f7eff55-878e-4d8c-a532-77f4e84fc0c8",
+    "score_red": 10,
+    "score_blue": 2,
+    "deleted_at": null,
+    "fun": false
+  },
+  {
+    "id": "d5d857a9-0e5b-4b07-9052-a22df2f8f577",
+    "created_at": "2026-12-21T12:05:27.253443+00:00",
+    "mode": "2v2",
+    "red_1": "495ff55b-11a1-4bf0-9210-f2868833a384",
+    "red_2": "0f7eff55-878e-4d8c-a532-77f4e84fc0c8",
+    "blue_1": "dcd43442-ff6b-4ac0-b3f3-dd0003cf9909",
+    "blue_2": "3e8430e2-71be-4454-b1fc-a39002d7b0ff",
+    "score_red": 5,
+    "score_blue": 10,
+    "deleted_at": null,
+    "fun": false
   }
 ]
